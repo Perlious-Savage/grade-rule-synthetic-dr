@@ -1,0 +1,31 @@
+{
+ "identified": {
+  "openalex": 1186,
+  "snowball": 258,
+  "pubmed": 263,
+  "europepmc": 275,
+  "arxiv": 76
+ },
+ "identified_total": 2058,
+ "after_dedup": 1390,
+ "ta_excluded": 1196,
+ "ta_kept_reviewerA": 196,
+ "ta_kept_reviewerB": 196,
+ "agreement_kappa": 0.97,
+ "disagreements": 10,
+ "adjudicated_out": {
+  "R0222": "E1 (generates angiography)",
+  "R0331": "E2 (GAN used as classifier)",
+  "R0360": "E1 (generates OCT-A)",
+  "R0378": "E1 (generates FA/OCT-A)",
+  "R0417": "E2 (domain transfer, no lesion synthesis)",
+  "R0534": "E2 (classical augmentation)",
+  "R0710": "E2 (GAN used as classifier)"
+ },
+ "eligible_for_synthesis": 194,
+ "tiers": {
+  "T3": 157,
+  "T2": 34,
+  "T1-candidate": 3
+ }
+}

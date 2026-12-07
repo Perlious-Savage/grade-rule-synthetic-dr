@@ -1,0 +1,149 @@
+import matplotlib; matplotlib.use('Agg')
+import os, sys, glob, json, random
+if not os.path.isdir('/content/drive/MyDrive'):          # already mounted when run via `colab drivemount`
+    from google.colab import drive
+    drive.mount('/content/drive')
+
+ROOT = '/content/drive/MyDrive/fundus_dr'
+WORK = '/content/work'
+REPO = f'{WORK}/ssstylegan-asp'
+SEED = 2027
+MS = int(os.environ.get('MODEL_SEED', '0'))      # which trained seed to evaluate
+SFX = f'_s{MS}'    # never overwrite the original seed-0 run's repro_drive.csv / repro_summary.csv
+!pip -q install -U kaggle pyiqa timm segmentation-models-pytorch
+!test -d {WORK}/EyeQ || git clone -q --depth 1 https://github.com/HzFu/EyeQ.git {WORK}/EyeQ
+!test -d {WORK}/EyeQ_Enhancement || git clone -q --depth 1 https://github.com/HzFu/EyeQ_Enhancement.git {WORK}/EyeQ_Enhancement
+!test -d {REPO} || (git clone -q https://github.com/cxxxin/ssstylegan-asp.git {REPO} && git -C {REPO} checkout -q c26db31)
+!mkdir -p {WORK}/drive && cd {WORK}/drive && (test -d ok || (kaggle datasets download zionfuo/drive2004 -q; (ls *.zip >/dev/null 2>&1 && unzip -q -o '*.zip'); rm -f *.zip; mkdir ok))
+sys.path[:0] = [f'{ROOT}/code', f'{WORK}/EyeQ/EyeQ_preprocess', f'{WORK}/EyeQ_Enhancement/degradation_code']
+os.makedirs(f'{ROOT}/results', exist_ok=True)
+
+import numpy as np, pandas as pd, cv2, torch, pyiqa
+import torch.nn.functional as F
+from PIL import Image
+from torch.utils.data import Dataset, DataLoader
+import fundus_eval as fe
+import ssgan_asp as sa
+random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
+
+VARIANTS = {v: f'{ROOT}/models/ssgan_asp/{v}_seed{MS}/G_final.pt' for v in ['full', 'no_str', 'no_clr']}
+VARIANTS = {v: g for v, g in VARIANTS.items() if os.path.exists(g)}
+print('finished variants:', list(VARIANTS))
+assert VARIANTS, 'no G_final.pt yet: run notebook 04 first'
+assert MS == 0 or len(VARIANTS) == 3, f'seed {MS}: only {list(VARIANTS)} finished'
+
+def drive_set(split):
+    base = glob.glob(f'{WORK}/drive/**/DRIVE/{split}', recursive=True)[0]
+    out = []
+    for p in sorted(glob.glob(f'{base}/images/*.tif')):
+        n = os.path.basename(p).split('_')[0]
+        img = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
+        ves = (np.array(Image.open(f'{base}/1st_manual/{n}_manual1.gif')) > 0).astype(np.uint8)
+        crop, fov, ves = fe.fundus_crop(img, ves)
+        size = lambda a, interp: cv2.resize(a, (512, 512), interpolation=interp)
+        out.append((n, size(crop, cv2.INTER_AREA), size(fov, cv2.INTER_NEAREST) > 0,
+                    size(ves.astype(np.float32), cv2.INTER_AREA) > 0.5))
+    return out
+
+train, test = drive_set('training'), drive_set('test')
+print(len(train), 'train,', len(test), 'test; vessel fraction in FOV %.3f' %
+      np.mean([v[f].mean() for _, _, f, v in test]))
+assert len(train) == 20 and len(test) == 20
+
+def augment(*arrays):
+    k, fh = random.randint(0, 3), random.random() < 0.5
+    return [np.ascontiguousarray(np.rot90(a[:, ::-1] if fh else a, k)) for a in arrays]
+
+class VesselSet(Dataset):
+    def __len__(self):
+        return 400
+    def __getitem__(self, i):
+        _, img, fov, ves = train[i % len(train)]
+        img, ves = augment(img, ves)
+        return fe.to_tensor([img], 'cpu')[0], torch.from_numpy(ves[None].astype(np.float32))
+
+def seg_loss(logit, y):
+    p = torch.sigmoid(logit)
+    return F.binary_cross_entropy_with_logits(logit, y) + 1 - (2 * (p * y).sum() + 1) / (p.sum() + y.sum() + 1)
+
+seg = fe.build_detector().cuda()
+dl = DataLoader(VesselSet(), batch_size=8, shuffle=True, num_workers=4, drop_last=True)
+EPOCHS = 60
+opt = torch.optim.AdamW(seg.parameters(), lr=3e-4, weight_decay=1e-4)
+sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, EPOCHS * len(dl))
+for ep in range(EPOCHS):
+    seg.train()
+    for x, y in dl:
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            loss = seg_loss(seg(x.cuda()).float(), y.cuda())
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        sched.step()
+print('final train loss %.3f' % loss.item())
+torch.save(seg.state_dict(), f'{ROOT}/models/drive_vessel_unet_r34.pt')
+
+def dice(imgs):
+    P = fe.predict(seg, imgs, batch=8, sigmoid=True)
+    d = []
+    for p, (_, _, f, v) in zip(P, test):
+        b = (p[0] if p.ndim == 3 else p) >= 0.5
+        d.append(2 * (b & v & f).sum() / max((b & f).sum() + (v & f).sum(), 1))
+    return np.array(d)          # per image, in test order
+
+psnr, ssim = pyiqa.create_metric('psnr', device='cuda'), pyiqa.create_metric('ssim', device='cuda')
+def to01(imgs):
+    return torch.as_tensor(np.stack(imgs)).permute(0, 3, 1, 2).float().div(255).cuda()
+def fr(metric, a, b):
+    return metric(to01(a), to01(b)).flatten().cpu().numpy()   # per image
+
+clean = [c for _, c, _, _ in test]
+fovs = [f for _, _, f, _ in test]
+enhancers = {v: sa.load_enhancer(REPO, g) for v, g in VARIANTS.items()}
+rows = [{'type': 'clean', 'method': 'clean', 'dice': dice(clean).mean()}]
+per_img = []
+examples = {}
+for sev, types_ in fe.SEVERITY.items():
+    for t in types_:
+        deg = [fe.degrade(c, f.astype(np.uint8) * 255, t, fe.seed_for(n, t))[0] * f[..., None]
+               for (n, _, _, _), c, f in zip(test, clean, fovs)]
+        outs = {'none': deg, **{v: [o * f[..., None] for o, f in zip(e(deg, [f.astype(np.uint8) for f in fovs]), fovs)]
+                                for v, e in enhancers.items()}}
+        for m, out in outs.items():
+            dc, ps, ss = dice(out), fr(psnr, out, clean), fr(ssim, out, clean)
+            assert len(dc) == len(ps) == len(ss) == len(test)
+            rows.append({'type': t, 'severity': sev, 'method': m, 'dice': dc.mean(), 'psnr': ps.mean(), 'ssim': ss.mean()})
+            per_img += [{'type': t, 'severity': sev, 'method': m, 'image': n, 'dice': a, 'psnr': b, 'ssim': c}
+                        for (n, _, _, _), a, b, c in zip(test, dc, ps, ss)]
+        if t == '111':
+            examples = outs
+res = pd.DataFrame(rows)
+res.to_csv(f'{ROOT}/results/repro_drive{SFX}.csv', index=False)
+pd.DataFrame(per_img).to_csv(f'{ROOT}/results/repro_drive_perimage{SFX}.csv', index=False)
+print(res.groupby(['severity', 'method'])[['dice', 'psnr', 'ssim']].mean().unstack(0).round(3))
+print('clean-image Dice: %.3f' % rows[0]['dice'])
+print('per-image rows:', len(per_img))
+
+grid = np.concatenate([np.concatenate([clean[i]] + [examples[m][i] for m in examples], 1) for i in range(3)], 0)
+cv2.imwrite(f'{ROOT}/results/repro_drive_examples{SFX}.jpg', cv2.cvtColor(grid, cv2.COLOR_RGB2BGR))
+print('example grid columns: clean |', ' | '.join(examples))
+
+summary = {}
+for v in VARIANTS:
+    q = f'{ROOT}/models/ssgan_asp/{v}_seed{MS}/quick_piqe.json'
+    r = res[res.method == v]
+    summary[v] = {'drive_dice': r.dice.mean(), 'drive_psnr': r.psnr.mean(), 'drive_ssim': r.ssim.mean(),
+                  **({k: w for k, w in json.load(open(q)).items() if k.startswith('piqe')} if os.path.exists(q) else {})}
+r = res[res.method == 'none']
+summary['degraded (no enhancement)'] = {'drive_dice': r.dice.mean(), 'drive_psnr': r.psnr.mean(), 'drive_ssim': r.ssim.mean()}
+summary = pd.DataFrame(summary).T
+# Paper, Tables II-III (EyeQ PIQE on the same 200 Usable + 100 Reject protocol). Their vessel segmenter is a pretrained
+# V-GAN and ours a U-Net trained on DRIVE train, so compare Dice rankings, not absolute values.
+PAPER = pd.DataFrame({'full': [20.679, 0.907, 0.764, 3.871], 'no_str': [20.718, 0.903, 0.756, 4.152],
+                      'no_clr': [24.722, 0.914, 0.749, 6.604]},
+                     index=['paper_drive_psnr', 'paper_drive_ssim', 'paper_drive_dice', 'paper_piqe_eyeq']).T
+summary = summary.join(PAPER)
+summary.to_csv(f'{ROOT}/results/repro_summary{SFX}.csv')
+print(summary.round(3).to_string())
+
+open('/content/_status/eval.done','w').write('ok')

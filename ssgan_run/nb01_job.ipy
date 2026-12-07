@@ -1,0 +1,191 @@
+import matplotlib; matplotlib.use('Agg')
+import os, sys, json, glob, random, shutil
+if not os.path.isdir('/content/drive/MyDrive'):          # already mounted when run via `colab drivemount`
+    from google.colab import drive
+    drive.mount('/content/drive')
+
+ROOT = '/content/drive/MyDrive/fundus_dr'
+WORK = '/content/work'                     # fast VM disk, wiped when the runtime ends
+SEED = 2027
+for d in ['data/splits', 'data/eyeq_1024', 'data/fov_1024', 'data/clean_512', 'data/real_512',
+          'data/degraded_512', 'data/checks']:
+    os.makedirs(f'{ROOT}/{d}', exist_ok=True)
+os.makedirs(WORK, exist_ok=True)
+
+!apt-get -qq install -y p7zip-full > /dev/null
+!pip -q install -U kaggle
+!test -d {WORK}/EyeQ || git clone -q --depth 1 https://github.com/HzFu/EyeQ.git {WORK}/EyeQ
+!test -d {WORK}/EyeQ_Enhancement || git clone -q --depth 1 https://github.com/HzFu/EyeQ_Enhancement.git {WORK}/EyeQ_Enhancement
+sys.path[:0] = [f'{ROOT}/code', f'{WORK}/EyeQ/EyeQ_preprocess', f'{WORK}/EyeQ_Enhancement/degradation_code']
+
+# Kaggle token (KGAT_...): via the CLI it is uploaded to /root/.kaggle/access_token; in the browser it comes
+# from Colab Secrets (key icon, left sidebar). Never typed into a cell.
+if not os.path.exists('/root/.kaggle/access_token'):
+    from google.colab import userdata
+    os.environ['KAGGLE_API_TOKEN'] = userdata.get('KAGGLE_API_TOKEN')
+!kaggle competitions files diabetic-retinopathy-detection | head -8
+print(f"VM disk free: {shutil.disk_usage('/content').free / 1e9:.0f} GB (the download needs about 70 GB)")
+
+import numpy as np, pandas as pd, cv2
+import fundus_eval as fe
+
+lab = {s: pd.read_csv(f'{WORK}/EyeQ/data/Label_EyeQ_{s}.csv', index_col=0) for s in ['train', 'test']}
+EXPECTED = {  # rows: Good, Usable, Reject; columns: DR grade 0-4 (label CSVs, see note above)
+    'train': [[6342, 699, 1100, 167, 39], [1353, 103, 283, 79, 58], [1544, 109, 426, 87, 154]],
+    'test': [[5967, 886, 1354, 199, 65], [3200, 359, 721, 145, 133], [2195, 153, 569, 104, 199]]}
+for s, df in lab.items():
+    got = pd.crosstab(df['quality'], df['DR_grade']).reindex(index=[0, 1, 2], columns=fe.GRADES, fill_value=0)
+    got.index = [fe.QUALITY[q] for q in got.index]
+    print(f'--- {s} (rows = quality, columns = DR grade)')
+    print(got.assign(total=got.sum(1)))
+    got.to_csv(f'{ROOT}/data/checks/eyeq_counts_{s}.csv')
+    diff = got.values - np.array(EXPECTED[s])
+    assert not diff.any(), f'{s}: counts differ from the expected CSV counts:\n{diff}'
+fe.assert_no_patient_overlap(train=lab['train']['image'], test=lab['test']['image'])
+print('Gate 1a passed: counts match the label CSVs; no patient is in both train and test.')
+
+tr, te = lab['train'], lab['test']
+good_pool, grader_val = fe.patient_val_split(tr[tr.quality == 0], val_frac=0.1, seed=SEED)
+paired = fe.stratified_sample(good_pool, 300, SEED)
+splits = {
+    'enh_paired_300': paired,                                              # degraded pairs (supervised branch)
+    'enh_unpaired_hq_2000': fe.stratified_sample(good_pool.drop(paired.index), 2000, SEED),
+    'enh_unpaired_lq': tr[tr.quality == 1],                                # all train Usable
+    'grader_train': good_pool,
+    'grader_val': grader_val,                                             # also used to tune lambda / tau later
+    'test_replication': pd.concat([te[te.quality == 1].sample(200, random_state=SEED),
+                                   te[te.quality == 2].sample(100, random_state=SEED)]),
+    'test_real_balanced': pd.concat([fe.balanced_sample(te[te.quality == q], 100, SEED) for q in (1, 2)]),
+    'test_synth_balanced': fe.balanced_sample(te[te.quality == 0], 100, SEED),
+}
+train_side = pd.concat([v for k, v in splits.items() if not k.startswith('test')])
+test_side = pd.concat([v for k, v in splits.items() if k.startswith('test')])
+fe.assert_no_patient_overlap(train=train_side['image'], test=test_side['image'])
+fe.assert_no_patient_overlap(grader_train=splits['grader_train']['image'], grader_val=splits['grader_val']['image'])
+fe.assert_no_patient_overlap(enhancer=pd.concat([splits[k] for k in ['enh_paired_300', 'enh_unpaired_hq_2000']])['image'],
+                             grader_val=splits['grader_val']['image'])
+
+summary = pd.DataFrame({k: v['DR_grade'].value_counts().reindex(fe.GRADES, fill_value=0) for k, v in splits.items()}).T
+summary['total'] = summary.sum(1)
+print(summary)
+summary.to_csv(f'{ROOT}/data/checks/split_counts.csv')
+for k, v in splits.items():
+    v[['image', 'quality', 'DR_grade']].to_csv(f'{ROOT}/data/splits/{k}.csv', index=False)
+
+import multiprocessing
+Pool = multiprocessing.get_context('fork').Pool   # notebook-defined workers need fork (3.14 defaults to forkserver)
+
+def stem(name):
+    return os.path.splitext(name)[0]
+
+def crop_one(src):
+    s = stem(os.path.basename(src))
+    try:
+        img = cv2.cvtColor(cv2.imread(src), cv2.COLOR_BGR2RGB)
+        crop, fov = fe.fundus_crop(img)
+        interp = cv2.INTER_AREA if crop.shape[0] > 1024 else cv2.INTER_CUBIC
+        crop = cv2.resize(crop, (1024, 1024), interpolation=interp)
+        fov = cv2.resize(fov, (1024, 1024), interpolation=cv2.INTER_NEAREST)
+        cv2.imwrite(f'{ROOT}/data/fov_1024/{s}.png', fov)
+        cv2.imwrite(f'{ROOT}/data/eyeq_1024/{s}.jpg', cv2.cvtColor(crop, cv2.COLOR_RGB2BGR),
+                    [cv2.IMWRITE_JPEG_QUALITY, 95])
+        return s, img.shape[0], img.shape[1], ''
+    except Exception as e:
+        return s, 0, 0, repr(e)
+
+need = {'train': set(train_side['image']), 'test': set(test_side['image'])}
+log = []
+for side, n_parts in [('train', 5), ('test', 7)]:
+    todo = sorted(n for n in need[side] if not os.path.exists(f'{ROOT}/data/eyeq_1024/{stem(n)}.jpg'))
+    print(f'{side}: {len(need[side])} needed, {len(todo)} still to crop', flush=True)
+    if not todo:
+        continue
+    open(f'{WORK}/{side}_list.txt', 'w').write('\n'.join(todo))
+    os.makedirs(f'{WORK}/zips', exist_ok=True)
+    for i in range(1, n_parts + 1):
+        part = f'{WORK}/zips/{side}.zip.00{i}'
+        if not os.path.exists(part):
+            if not os.path.exists(part + '.zip'):
+                !kaggle competitions download diabetic-retinopathy-detection -f {side}.zip.00{i} -p {WORK}/zips -q
+            if os.path.exists(part + '.zip'):          # the current Kaggle CLI wraps each file in a .zip
+                !unzip -q -o {part}.zip -d {WORK}/zips && rm {part}.zip
+        assert os.path.exists(part), f'download failed: {part}'
+        print(f'  {side} part {i}/{n_parts} ready ({os.path.getsize(part) / 1e9:.1f} GB)', flush=True)
+    !df -h /content | tail -1
+    !7z e -y -o{WORK}/raw_{side} {WORK}/zips/{side}.zip.001 @{WORK}/{side}_list.txt -r > /dev/null
+    srcs = sorted(glob.glob(f'{WORK}/raw_{side}/*.jpeg'))
+    print(f'{side}: extracted {len(srcs)} of {len(todo)}', flush=True)
+    assert len(srcs) == len(todo), 'extraction incomplete; archive parts kept in WORK/zips for a re-run'
+    !rm -rf {WORK}/zips
+    with Pool(os.cpu_count()) as pool:
+        log += pool.map(crop_one, srcs, chunksize=16)
+    !rm -rf {WORK}/raw_{side}
+    print(f'{side}: cropped', flush=True)
+
+log = pd.DataFrame(log, columns=['image', 'orig_h', 'orig_w', 'error'])
+log.to_csv(f'{ROOT}/data/checks/crop_log.csv', index=False, mode='a', header=not os.path.exists(f'{ROOT}/data/checks/crop_log.csv'))
+print(log['error'].ne('').sum(), 'crop errors this run')
+missing = sorted(n for side in need for n in need[side] if not os.path.exists(f'{ROOT}/data/eyeq_1024/{stem(n)}.jpg'))
+print(len(missing), 'split images still missing', missing[:10])
+assert not missing, 'some split images were not cropped; see crop_log.csv'
+
+def load512(s):
+    img = cv2.cvtColor(cv2.imread(f'{ROOT}/data/eyeq_1024/{s}.jpg'), cv2.COLOR_BGR2RGB)
+    fov = cv2.imread(f'{ROOT}/data/fov_1024/{s}.png', cv2.IMREAD_GRAYSCALE)
+    img = cv2.resize(img, (512, 512), interpolation=cv2.INTER_AREA)
+    fov = cv2.resize(fov, (512, 512), interpolation=cv2.INTER_NEAREST)
+    return img * (fov[..., None] > 0).astype(np.uint8), fov
+
+def degrade_job(job):
+    split, s, types = job
+    img, fov = load512(s)
+    cv2.imwrite(f'{ROOT}/data/clean_512/{s}.png', cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+    out = []
+    for t in types:
+        dst = f'{ROOT}/data/degraded_512/{split}/{s}__{t}.png'
+        if os.path.exists(dst):
+            continue
+        deg, params = fe.degrade(img, fov, t, fe.seed_for(s, t))
+        cv2.imwrite(dst, cv2.cvtColor(deg, cv2.COLOR_RGB2BGR))
+        out.append(json.dumps({'split': split, 'image': s, 'type': t, 'params': params}, default=float))
+    return out
+
+def real_job(s):
+    img, _ = load512(s)
+    cv2.imwrite(f'{ROOT}/data/real_512/{s}.png', cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+
+all_types = [t for ts in fe.SEVERITY.values() for t in ts]
+jobs = [('enh_paired_300', stem(n), all_types) for n in splits['enh_paired_300']['image']]
+jobs += [('test_synth_balanced', stem(n), [random.Random(fe.seed_for(stem(n), sev)).choice(ts)
+                                          for sev, ts in fe.SEVERITY.items()])
+         for n in splits['test_synth_balanced']['image']]
+for split in ['enh_paired_300', 'test_synth_balanced']:
+    os.makedirs(f'{ROOT}/data/degraded_512/{split}', exist_ok=True)
+with Pool(os.cpu_count()) as pool:
+    lines = [l for ls in pool.map(degrade_job, jobs, chunksize=4) for l in ls]
+    pool.map(real_job, [stem(n) for n in pd.concat([splits['test_replication'], splits['test_real_balanced']])['image']])
+with open(f'{ROOT}/data/checks/degradation_log.jsonl', 'a') as f:
+    f.write(''.join(l + '\n' for l in lines))
+print(len(lines), 'degraded images written this run')
+
+import matplotlib.pyplot as plt
+rows = splits['test_synth_balanced'].groupby('DR_grade').head(2)['image'].map(stem).tolist()
+fig, ax = plt.subplots(len(rows), 4, figsize=(12, 3 * len(rows)))
+for r, s in enumerate(rows):
+    files = sorted(glob.glob(f'{ROOT}/data/degraded_512/test_synth_balanced/{s}__*.png'),
+                   key=lambda p: p[-7:-4].count('1'))
+    for c, p in enumerate([f'{ROOT}/data/clean_512/{s}.png'] + files):
+        ax[r, c].imshow(cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB))
+        ax[r, c].set_title(os.path.basename(p)[:-4], fontsize=8)
+        ax[r, c].axis('off')
+plt.tight_layout()
+plt.savefig(f'{ROOT}/data/checks/spot_check.png', dpi=80)
+plt.show()
+
+n_deg = {k: len(glob.glob(f'{ROOT}/data/degraded_512/{k}/*.png')) for k in ['enh_paired_300', 'test_synth_balanced']}
+print(n_deg, '(expected 2100 and 3 x', len(splits['test_synth_balanced']), ')')
+assert n_deg['enh_paired_300'] == 7 * 300 and n_deg['test_synth_balanced'] == 3 * len(splits['test_synth_balanced'])
+!pip freeze > {ROOT}/data/checks/requirements_lock.txt
+print('Gate 1 passed.')
+
+open('/content/_status/nb01.done','w').write('ok')

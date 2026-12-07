@@ -1,0 +1,195 @@
+rid,tier,year,venue,doi,title,sources
+R0002,T3,2023,arXiv,,Generating Realistic Counterfactuals for Retinal Fundus and OCT Images using Diffusion Models,arxiv
+R0003,T2,2019,arXiv,10.1109/jbhi.2020.3045475,DR-GAN: Conditional Generative Adversarial Network for Fine-Grained Lesion Synthesis on Diabetic Retinopathy Images,arxiv+europepmc+openalex+pubmed+backward
+R0004,T2,2018,arXiv,10.1609/aaai.v33i01.33011093,Pathological Evidence Exploration in Deep Retinal Image Diagnosis,arxiv+openalex+backward
+R0005,T2,2021,arXiv,10.1109/jbhi.2021.3110593,Explainable Diabetic Retinopathy Detection and Retinal Image Generation,arxiv+europepmc+openalex+pubmed+forward
+R0006,T3,2025,arXiv,10.20944/preprints202501.0806.v1,Enhancing Early Diabetic Retinopathy Detection through Synthetic DR1 Image Generation: A StyleGAN3 Approach,arxiv+europepmc+openalex
+R0009,T3,2025,arXiv,10.48448/xbpf-n017,WDT-MD: Wavelet Diffusion Transformers for Microaneurysm Detection in Fundus Images,arxiv+openalex
+R0010,T2,2025,arXiv,10.48550/arxiv.2512.13008,TWLR: Text-Guided Weakly-Supervised Lesion Localization and Severity Regression for Explainable Diabetic Retinopathy Grading,arxiv+openalex
+R0011,T3,2025,arXiv,10.1007/978-3-032-05325-1_45,RetinaLogos: Fine-Grained Synthesis of High-Resolution Retinal Images Through Captions,arxiv+openalex+forward
+R0013,T3,2022,arXiv,10.1007/978-3-031-46341-9_4,Evaluating the Quality and Diversity of DCGAN-based Generatively Synthesized Diabetic Retinopathy Imagery,arxiv+openalex+forward
+R0017,T3,2023,arXiv,10.1007/978-3-031-19803-8_39,k-SALSA: k-anonymous synthetic averaging of retinal images via local style alignment,arxiv+europepmc+openalex+pubmed+forward
+R0018,T3,2024,arXiv,10.48550/arxiv.2409.07422,Controllable retinal image synthesis using conditional StyleGAN and latent space manipulation for improved diagnosis and grading of diabetic retinopathy,arxiv+openalex
+R0020,T3,2017,arXiv,10.2478/popets-2019-0008,LOGAN: Membership Inference Attacks Against Generative Models,arxiv+openalex
+R0025,T3,2020,arXiv,,Addressing Artificial Intelligence Bias in Retinal Disease Diagnostics,arxiv
+R0033,T3,2025,arXiv,10.48550/arxiv.2501.02300,Diabetic Retinopathy Detection Using CNN with Residual Block with DCGAN,arxiv+openalex
+R0034,T3,2026,arXiv,10.1007/978-3-032-38189-7_33,Ordinal Diffusion Models for Color Fundus Images,arxiv+openalex+forward
+R0039,T3,2022,arXiv,10.48550/arxiv.2203.06354,LesionPaste: One-Shot Anomaly Detection for Medical Images,arxiv+openalex
+R0040,T3,2021,arXiv,,Defending Medical Image Diagnostics against Privacy Attacks using Generative Methods,arxiv
+R0041,T2,2019,arXiv,10.1109/tmi.2020.2994463,Iterative Augmentation of Visual Evidence for Weakly-Supervised Lesion Localization in Deep Interpretability Frameworks: Application to Color Fundus Images,arxiv+europepmc+openalex+pubmed
+R0042,T2,2023,arXiv,10.48550/arxiv.2312.00377,SynFundus-1M: A High-quality Million-scale Synthetic fundus images Dataset with Fifteen Types of Annotation,arxiv+openalex
+R0043,T3,2024,arXiv,10.1007/978-3-032-02949-2_43,Enhancing Eye Disease Diagnosis with Deep Learning and Synthetic Data Augmentation,arxiv+openalex
+R0047,T3,2023,arXiv,10.1007/978-3-031-43898-1_41,A Privacy-Preserving Walk in the Latent Space of Generative Models for Medical Applications,arxiv+openalex
+R0049,T3,2024,arXiv,10.59275/j.melba.2024-4862,Counterfactual Explanations for Medical Image Classification and Regression using Diffusion Autoencoder,arxiv+openalex
+R0052,T2,2025,arXiv,,Enhancing Retinal Vessel Segmentation Generalization via Layout-Aware Generative Modelling,arxiv
+R0054,T3,2024,arXiv,10.1109/wacv61041.2025.00361,"Divergent Domains, Convergent Grading: Enhancing Generalization in Diabetic Retinopathy Grading",arxiv+openalex
+R0055,T2,2022,arXiv,10.1109/wacv56688.2023.00610,Cut-Paste Consistency Learning for Semi-Supervised Lesion Segmentation,arxiv+openalex
+R0069,T3,2021,arXiv,10.1016/j.media.2022.102424,Handling Data Heterogeneity with Generative Replay in Collaborative Learning for Medical Imaging,arxiv+europepmc+openalex+pubmed
+R0070,T3,2025,arXiv,10.1109/iccvw69036.2025.00759,In-hoc Concept Representations to Regularise Deep Learning in Medical Imaging,arxiv+openalex
+R0072,T3,2024,arXiv,,EyeDiff: text-to-image diffusion model improves rare eye disease diagnosis,arxiv
+R0077,T3,2026,Scientific reports,10.1038/s41598-026-58690-w,"Clinical-guided deep learning framework for diabetic retinopathy: integrating lesion-aware attention, adversarial augmentation, and uncertainty quantification.",europepmc+openalex+pubmed
+R0078,T3,2026,Research Square,10.21203/rs.3.rs-9651852/v1,Enhanced Diabetic Retinopathy Detection Using Vision Transformer and Wasserstein Deep Convolutional Generative Adversarial Network for Early Diagnosis of Retinal Diseases,europepmc+openalex
+R0080,T3,2025,BioData mining,10.1186/s13040-025-00485-2,FISM: harnessing deep learning and reinforcement learning for precision detection of microaneurysms and retinal exudates for early diabetic retinopathy diagnosis.,europepmc+openalex+pubmed
+R0082,T3,2024,"Sensors (Basel, Switzerland)",10.3390/s25010167,WGAN-GP for Synthetic Retinal Image Generation: Enhancing Sensor-Based Medical Imaging for Classification Models.,europepmc+openalex+pubmed+forward
+R0083,T3,2026,Frontiers in artificial intelligence,10.3389/frai.2026.1932259,Diffusion-augmented contrastive learning for diabetic retinopathy severity classification.,europepmc+openalex+pubmed
+R0084,T3,2026,"Retina (Philadelphia, Pa.)",10.1097/iae.0000000000004919,ENHANCING THE PERFORMANCE OF DIABETIC RETINOPATHY GRADING MODELS USING SYNTHETIC IMAGES.,europepmc+openalex+pubmed
+R0085,T2,2025,PLOS digital health,10.1371/journal.pdig.0000853,Development and validation of an AI algorithm to generate realistic and meaningful counterfactuals for retinal imaging based on diffusion models.,europepmc+openalex+pubmed+forward
+R0087,T3,2025,PloS one,10.1371/journal.pone.0326579,FedGAN: Federated diabetic retinopathy image generation.,europepmc+openalex+pubmed
+R0090,T3,2025,Communications medicine,10.1038/s43856-025-01092-2,Forecasting the diabetic retinopathy progression using generative adversarial networks.,europepmc+openalex+pubmed+forward
+R0106,T3,2025,The British journal of ophthalmology,10.1136/bjo-2024-326122,Realistic fundus photograph generation for improving automated disease classification.,europepmc+openalex+pubmed
+R0115,T3,2024,Biophysical journal,10.1016/j.bpj.2024.02.019,VSG-GAN: A high-fidelity image synthesis method with semantic manipulation in retinal fundus image.,europepmc+openalex+pubmed
+R0118,T3,2024,PloS one,10.1371/journal.pone.0312016,DRSegNet: A cutting-edge approach to Diabetic Retinopathy segmentation and classification using parameter-aware Nature-Inspired optimization.,europepmc+openalex+pubmed
+R0136,T3,2025,Communications medicine,10.1038/s43856-025-01316-5,Augmenting a prognostic deep learning system for referable diabetic retinopathy and maculopathy with synthetic retinal images.,europepmc+openalex+pubmed+forward
+R0160,T2,2021,Computational intelligence and neuroscience,10.1155/2021/3812865,RF-GANs: A Method to Synthesize Retinal Fundus Images Based on Generative Adversarial Network.,europepmc+openalex+pubmed
+R0164,T1-candidate,2021,Biomedical optics express,10.1364/boe.420776,Multiple Lesions Insertion: boosting diabetic retinopathy screening through Poisson editing.,europepmc+openalex+pubmed+backward+forward
+R0178,T2,2023,Biomedical optics express,10.1364/boe.477906,High-fidelity diabetic retina fundus image synthesis from freestyle lesion maps.,europepmc+openalex+pubmed+forward
+R0181,T3,2025,Journal of biomedical informatics,10.1016/j.jbi.2025.104938,Enhancing AI-based diabetic retinopathy screening in low- and middle-income countries with synthetic data.,europepmc+openalex+pubmed
+R0186,T3,2022,medRxiv,10.1101/2022.07.06.22276633,Visual explanations for the detection of diabetic retinopathy from retinal fundus images,europepmc+openalex
+R0203,T2,2022,Medical image analysis,10.1016/j.media.2022.102534,Anomaly segmentation in retinal images with poisson-blending data augmentation.,europepmc+openalex+pubmed
+R0229,T2,2018,Biomedical optics express,10.1364/boe.9.004863,Detection of exudates in fundus photographs with imbalanced learning using conditional generative adversarial network.,europepmc+openalex+pubmed
+R0250,T3,2021,Translational vision science & technology,10.1167/tvst.10.2.13,Addressing Artificial Intelligence Bias in Retinal Diagnostics.,europepmc+openalex+pubmed
+R0327,T2,2022,International Journal of Online and Biomedical Engineering (iJOE),10.3991/ijoe.v18i03.28005,DR-LL Gan: Diabetic Retinopathy Lesions Synthesis using Generative Adversarial Network,openalex
+R0328,T2,2026,Journal of Computational and Cognitive Engineering,10.47852/bonviewjcce62028693,Lesion-Conditioned Fundus Image Synthesis for Diabetic Retinopathy Using Pix2Pix Conditional GANs,openalex
+R0330,T3,2019,Zhonghua shiyan yanke zazhi,10.3760/cma.j.issn.2095-0160.2019.08.005,Diabetic retinopathy fundus image generation based on generative adversarial networks,openalex
+R0332,T3,2026,"IEEE International Students' Conference on Electrical, Electronics and Computer Science (SCEECS)",10.1109/sceecs68810.2026.11429735,XReGViT: Explainable GAN-ViT Model for Retinal Lesion Detection and Diabetic Retinopathy Severity Classification,openalex+forward
+R0333,T2,2019,Lecture notes in computer science,10.1007/978-3-030-32239-7_56,High-Resolution Diabetic Retinopathy Image Synthesis Manipulated by Grading and Lesions,openalex+backward
+R0334,T2,2024,Lecture notes in computer science,10.1007/978-3-031-72390-2_8,Diversified and Structure-Realistic Fundus Image Synthesis for Diabetic Retinopathy Lesion Segmentation,openalex+forward
+R0335,T2,2018,Advances in intelligent systems and computing,10.1007/978-981-13-1513-8_102,Image Inpainting for Hemorrhage Detection in Mass Screening of Diabetic Retinopathy,openalex
+R0336,T2,2025,International Conference on Disruptive Technologies (ICDT),10.1109/icdt63985.2025.10986516,GAN-based data augmentation with recurrent residual U - Net for exudate segmentation in diabetic retinopathy,openalex
+R0337,T3,2026,Expert Systems with Applications,10.1016/j.eswa.2026.131227,DR-DDPM: Synthetic image generation for diabetic retinopathy using denoising diffusion probabilistic models for enhanced detection,openalex
+R0338,T3,2023,Neural Computing and Applications,10.1007/s00521-023-08482-4,Comparison of deep convolution and least squares GANs for diabetic retinopathy image synthesis,openalex
+R0339,T3,2022,"International Conference on Electrical, Computer, Communications and Mechatronics Engineering (ICECCME)",10.1109/iceccme55909.2022.9988321,Investigating on Data Augmentation and Generative Adversarial Networks (GAN s) for Diabetic Retinopathy,openalex+forward
+R0340,T3,2026,Biomedical Signal Processing and Control,10.1016/j.bspc.2026.110051,High-quality synthetic image with ACFD-GAN for enhanced diabetic retinopathy grading,openalex+forward
+R0341,T3,2026,Matrix Jurnal Manajemen Teknologi dan Informatika,10.31940/matrix.v16i1.1-11,Application of conditional lightweight GAN for retinal fundus image synthesis based on diabetic retinopathy severity levels on the IDRiD dataset,openalex+forward
+R0342,T2,2021,Electronics,10.3390/electronics10060726,Future Image Synthesis for Diabetic Retinopathy Based on the Lesion Occurrence Probability,openalex
+R0344,T2,2026,IEEE Access,10.1109/access.2026.3690867,Lesion-Fidelity-Aware Synthetic Data Augmentation for Diabetic Retinopathy Grading Using Conditional GANs,openalex
+R0345,T3,2026,Discover Artificial Intelligence,10.1007/s44163-026-02184-1,Class balanced diabetic retinopathy image synthesis using a latent diffusion framework,openalex
+R0346,T3,2024,"International Conference on Advances in Computing, Communication and Applied Informatics (ACCAI)",10.1109/accai61061.2024.10601890,The Role of Fundus Imaging and GAN in Diabetic Retinopathy Classification using VGG19,openalex+forward
+R0347,T3,2022,2022 1st International Conference on Computational Science and Technology (ICCST),10.1109/iccst55948.2022.10040451,Diabetic Retinopathy Detection Through Feature Aggregated Generative Adversarial Network,openalex
+R0348,T3,2026,"International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA)",10.1109/acdsa67686.2026.11467807,A Multi-GAN Ensemble Framework for Early Detection of Diabetic Retinopathy,openalex
+R0351,T3,2026,"International Conference on Research Methodologies in Knowledge Management, Artificial Intelligence and Telecommunication Engineering (RMKMATE)",10.1109/rmkmate69073.2026.11518689,Diabetic Retinopathy Detection Using Deep Learning Using Generative Adversarial Networks (GANs) With Enhanced Cat Swarm Optimization (ECSO) Algorithm,openalex
+R0352,T3,2025,International Journal of Environmental Sciences,10.64252/za7mtp15,Medical images synthesis of diabetic retinopathy using GANS,openalex
+R0353,T3,2024,Electronics,10.3390/electronics13183603,Fundus Image Generation and Classification of Diabetic Retinopathy Based on Convolutional Neural Network,openalex
+R0354,T3,2026,IEEE Access,10.1109/access.2026.3675325,Unconditional GAN-Based Generation of Stage-Specific Fundus Images for Augmenting Diabetic Retinopathy Screening,openalex
+R0355,T3,2025,AIP conference proceedings,10.1063/5.0298447,Detection and classification of diabetic retinopathy using generative adversarial networks,openalex
+R0356,T3,2024,"International Conference on Computing, Communication and Networking Technologies (ICCCNT)",10.1109/icccnt61001.2024.10726154,Application of Generative Adversarial Network for Data Augmentation in Diabetic Retinopathy,openalex+forward
+R0357,T3,2026,Engineering Science and Technology an International Journal,10.1016/j.jestch.2026.102438,XAI-DR-GAN: A topology-aware explainable GAN framework for interpretable diabetic retinopathy grading,openalex+forward
+R0358,T3,2023,Advances in intelligent systems and computing,10.1007/978-981-99-1588-0_53,Deep Learning Model with Progressive GAN for Diabetic Retinopathy,openalex
+R0359,T3,2023,IEEE Access,10.1109/access.2023.3327900,Ensembled Deep Convolutional Generative Adversarial Network for Grading Imbalanced Diabetic Retinopathy Recognition,openalex
+R0361,T3,2024,Lecture notes in networks and systems,10.1007/978-981-97-3559-4_17,Enhancing Diabetic Retinopathy Grading with Advanced Diffusion Models,openalex
+R0364,T3,2026,International Journal of Medical Engineering and Informatics,10.1504/ijmei.2026.10076489,Diabetic retinopathy classification through advanced deep learning with GANs,openalex
+R0366,T3,2024,IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW),10.1109/cvprw63382.2024.00236,Repurposing the Image Generative Potential: Exploiting GANs to Grade Diabetic Retinopathy,openalex+forward
+R0367,T3,2025,International Conference on Informatics and Computing (ICIC),10.1109/icic68054.2025.11309382,Smart Vision: Enhancing Diabetic Retinopathy Classification with GAN and Deep Learning,openalex
+R0368,T3,2022,JOIV International Journal on Informatics Visualization,10.30630/joiv.6.1-2.924,Lightweight Generative Adversarial Network Fundus Image Synthesis,openalex
+R0369,T3,2025,International Journal of Information Technology,10.1007/s41870-025-02426-y,Optic-GAN: a generalized data augmentation model to enhance the diabetic retinopathy detection,openalex+forward
+R0372,T3,2026,International Conference on Software Engineering and Computer Science (CSECS),10.1109/csecs69124.2026.11541759,GAN-Assisted Triple-Branch Swin Transformer for Diabetic Retinopathy Grading,openalex
+R0373,T3,2025,"International Conference on Recent Trends in Electrical, Electronics and Computing Technologies (ICRTEECT)",10.1109/icrteect67512.2025.11448762,An AI – Based Approach For Diabetic Retinopathy Detection And Severity Classification Using GAN And CNN,openalex
+R0374,T3,2025,"DMIHER International Conference on Artificial Intelligence in Healthcare, Education and Industry (IDICAIHEI)",10.1109/idicaihei65991.2025.11378821,"Clinically Explainable Diabetic Retinopathy Detection with VGG Features, SVM, and GAN",openalex
+R0375,T3,2022,Communications in computer and information science,10.1007/978-981-16-9247-5_27,Generative Adversarial Networks and Improved Efficientnet for Imbalanced Diabetic Retinopathy Grading,openalex
+R0376,T2,2023,IEEE International Conference on Bioinformatics and Biomedicine (BIBM),10.1109/bibm58861.2023.10385724,MLGL: Model-free Lesion Generation and Learning for Diabetic Retinopathy Diagnosis,openalex
+R0377,T3,2025,Journal of Electronics Electromedical Engineering and Medical Informatics,10.35882/jeeemi.v7i3.784,Computational Analysis of Medical Image Generation Using Generative Adversarial Networks (GANs),openalex
+R0381,T3,2024,AIP conference proceedings,10.1063/5.0183456,Deep learning generative adversarial network model for automated detection of diabetic retinopathy,openalex+forward
+R0382,T3,2024,Multimedia Tools and Applications,10.1007/s11042-024-18553-w,Efficient diabetic retinopathy classification grading using GAN based EM and PCA learning framework,openalex
+R0384,T2,2025,SSRN Electronic Journal,10.2139/ssrn.5570291,VISION-GAN: Mask Conditioned U-Net GAN with Multi-Scale Auxiliary Supervision for Retinal Fundus Image Generation,openalex
+R0385,T3,2024,"International Conference on Control, Computing, Communication and Materials (ICCCCM)",10.1109/iccccm61016.2024.11039897,DeepSynthRetina: A Vision-Based Model for Synthetic Fundus Image Generation,openalex
+R0387,T3,2026,Communications in computer and information science,10.1007/978-3-032-19102-1_14,Adapting Stable Diffusion Models for Domain-Specific Medical Imaging: A Case Study in Synthetic Retinal Fundus Image Generation,openalex
+R0388,T3,2025,Lecture notes in computer science,10.1007/978-3-032-04965-0_6,Class-Conditioned Image Synthesis with Diffusion for Imbalanced Diabetic Retinopathy Grading,openalex
+R0389,T3,2026,"Smart innovation, systems and technologies",10.1007/978-981-95-1357-4_16,Generative AI Application in Diabetic Retinopathy Detection Using Fundus Image,openalex
+R0390,T3,2026,CRC Press eBooks,10.1201/9781042033942-31,GAN-Driven Data Augmentation for Enhanced Diabetic Retinopathy Classification Using Deep Learning Frameworks,openalex
+R0392,T3,2024,Annals of Operations Research,10.1007/s10479-024-06147-6,Data augmentation-empowered diabetic retinopathy detection based on collaborative discrimination-enabled generative adversarial network,openalex
+R0395,T3,2025,International Conference on Advances in Modern Age Technologies for Health and Engineering Science (AMATHE),10.1109/amathe65477.2025.11081262,Enhanced Diabetic Retinopathy Assessment Using Multiple Instance Learning and Explainable Vision Transformers Integrated with Generative Adversarial Networks,openalex
+R0396,T3,2023,IEEE International Conference on Multimedia Information Processing and Retrieval (MIPR),10.1109/mipr59079.2023.00024,Improving Detection of Diabetic Retinopathy in Low-Resolution Images via Latent Diffusion,openalex
+R0397,T3,2026,International Journal of Innovative Technology and Interdisciplinary Sciences,10.15157/ijitis.2026.9.2.742-770,GAN-Augmented Attention-Based CNN for Non-IID Federated Diabetic Retinopathy Classification,openalex
+R0399,T3,2024,Frontiers in Health Informatics,,Hybrid Deep Learning Framework for Diabetic Retinopathy Detection using Generative Adversarial Networks and Transfer Learning,openalex
+R0400,T3,2024,Journal of Electrical Systems,,A Novel Approach to Diabetic Retinopathy Detection Using Hybrid Deep Learning Models and GAN,openalex
+R0404,T3,2026,Procedia Computer Science,10.1016/j.procs.2026.06.473,Adversarial Image Generation using a Text-To-Image Stable Diffusion Model,openalex
+R0412,T3,2026,IEEE Access,10.1109/access.2026.3683910,REGANXNet: GAN-Augmented Hybrid Architecture With LIME- and SHAP-Based XAI Heat Maps for the Classification of Diabetic Retinopathy,openalex
+R0413,T3,2025,Global Journal of Engineering Innovations and Interdisciplinary Research,10.33425/3066-1226.1104,Sensing Diabetic Retinopathy Using Deep Learning,openalex
+R0414,T3,2020,Mathematical Problems in Engineering,10.1155/2020/6309596,Study on the Method of Fundus Image Generation Based on Improved GAN,openalex
+R0415,T3,2020,IEEE International Conference on Tools with Artificial Intelligence (ICTAI),10.1109/ictai50040.2020.00167,Generative Data Augmentation for Diabetic Retinopathy Classification,openalex
+R0416,T2,2021,Journal of Physics Conference Series,10.1088/1742-6596/2071/1/012047,Modelling of Retinal Images for Analysis of Diabetic Retinopathy Severity Levels,openalex+forward
+R0418,T3,2026,Ain Shams Engineering Journal,10.1016/j.asej.2026.104050,Enhanced Detection of Diabetic Retinopathy using GAI-Net: Deep Learning Model based on GAN with Autoencoder,openalex
+R0420,T3,2025,,10.2196/preprints.71226,Enhancing Early Diabetic Retinopathy Detection through Synthetic DR1 Image Generation: A StyleGAN3 Approach (Preprint),openalex
+R0421,T3,2024,Hans Journal of Ophthalmology,10.12677/hjo.2024.134015,Image Synthesis of Diabetic Retinopathy Based on Transfer Learning: A Study,openalex+forward
+R0427,T3,2021,Lecture notes in networks and systems,10.1007/978-981-16-2422-3_2,Classification of Class-Imbalanced Diabetic Retinopathy Images Using the Synthetic Data Creation by Generative Models,openalex+forward
+R0433,T3,2023,International Journal of Image and Graphics,10.1142/s0219467823400090,Diabetic Retinopathy (DR) Image Synthesis Using DCGAN and Classification of DR Using Transfer Learning Approaches,openalex
+R0434,T3,2024,MBZUAI iRep,10.82419/119,Domain Generalization in Diabetic Retinopathy Grading,openalex
+R0440,T3,2020,"International Conference on Computing, Communication and Networking Technologies (ICCCNT)",10.1109/icccnt49239.2020.9225684,Analysis of Adversarial based Augmentation for Diabetic Retinopathy Disease Grading,openalex+forward
+R0446,T2,2023,Multimedia Tools and Applications,10.1007/s11042-023-17280-y,Controllable fundus image generation based on conditional generative adversarial networks with mask guidance,openalex
+R0451,T2,2024,Biomedical Signal Processing and Control,10.1016/j.bspc.2024.106489,AugPaste: A one-shot approach for diabetic retinopathy detection,openalex
+R0452,T3,2026,Journal of Theoretical and Applied Information Technology,10.5281/zenodo.22733771,GENERATIVE AI FOR EARLY DETECTION OF RETINAL DISEASES USING SYNTHETIC FUNDUS IMAGES,openalex
+R0460,T3,2024,International Journal For Multidisciplinary Research,10.36948/ijfmr.2024.v06i02.18176,Vision Saver Deep Learning Approaches for Diabetic Retinopathy Detection,openalex
+R0461,T3,2026,Current Science,10.18520/cs/v130/i11/1003-1021,Causal effect prediction of diabetic retinopathy and glaucoma using hybrid deep learning and multi-disease fundus images,openalex
+R0464,T3,2024,Biomedical Signal Processing and Control,10.1016/j.bspc.2024.106790,Revolutionizing diabetic retinopathy diagnosis through advanced deep learning techniques: Harnessing the power of GAN model with transfer learning and the DiaGAN-CNN model,openalex
+R0466,T3,2026,Discover Computing,10.1007/s10791-026-10284-w,Diabetic retinopathy detection using involution-convolution model with random forest classifier,openalex
+R0469,T3,2026,Procedia Computer Science,10.1016/j.procs.2026.06.512,EfficientNet and Swin Transformer Fusion for Diabetic Retinopathy Screening,openalex
+R0474,T1-candidate,2025,"IEEE International Conference on Engineering, Technology and Innovation (ICE/ITMC)",10.1109/ice/itmc65658.2025.11106636,"Generation, Analysis and Validation of Retinal Images Associated with Diabetic Retinopathy Using Generative Artificial Intelligence",openalex
+R0478,T3,2025,"International Conference on Computing, Intelligence, and Application (CIACON)",10.1109/ciacon65473.2025.11189724,Edge-AI Powered Transparent Diagnosis of Diabetic Retinopathy Using Deep Learning,openalex
+R0480,T2,2025,IEEE International Conference on Acoustics Speech and Signal Processing,10.1109/icassp49660.2025.10888178,FreeLesion: Synthetic Image-Mask Pairs for Fundus Lesion Segmentation via Curriculum Learning and Feature-Loss Guided Filtering,openalex+forward
+R0482,T3,2022,Communications in computer and information science,10.1007/978-3-031-06767-9_14,Research on Diabetic Retinal Fundus Screening Model Based on Conditional Generative Adversarial Nets,openalex
+R0487,T3,2026,International Conference on Self Sustainable Artificial Intelligence Systems (ICSSAS),10.1109/icssas68835.2026.11559527,Transfer Learning and Synthetic Augmentation for Diabetic Retinopathy Detection on Small Datasets,openalex
+R0499,T3,2023,International Conference on Secure Cyber Computing and Communications (ICSCCC),10.1109/icsccc58608.2023.10176908,Estimating Risk Levels and Epidemiology of Diabetic Retinopathy using Transfer Learning,openalex
+R0501,T3,2026,CRC Press eBooks,10.1201/9781003773504-129,Identification of diabetic retinopathy using attentionenhanced CNN and hybrid Vision Transformer with artificial augmentation,openalex
+R0502,T3,2025,Quantum Journal of Engineering Science and Technology,10.55197/qjoest.v6i4.268,ADVANCED MULTIMODAL AI FRAMEWORK FOR ENHANCED DIABETIC RETINOPATHY DIAGNOSIS AND SEVERITY CLASSIFICATION,openalex
+R0503,T3,2026,"Smart innovation, systems and technologies",10.1007/978-3-032-25490-0_33,An Interpretable Diffusion-Augmented Masked Encoder Vision Transformer for Diabetic Retinopathy Detection,openalex
+R0508,T3,2026,Procedia Computer Science,10.1016/j.procs.2026.06.522,Novel Diabetic Retinopathy classification using BiSeNet - ResNeXt Sliding Geyser Network (RSG-Net),openalex
+R0526,T3,2023,Traitement du signal,10.18280/ts.400310,An Approach to Classify and Segment Diabetic Retinopathy and Retinopathy of Prematurity,openalex
+R0527,T3,2026,Egyptian Informatics Journal,10.1016/j.eij.2026.100946,Ensemble of graph neural networks with Transformer fusion for diabetic retinopathy severity classification,openalex
+R0529,T3,2018,Lecture notes in computer science,10.1007/978-3-319-93000-8_70,Retinal Image Synthesis for CAD Development,openalex
+R0538,T3,2026,"International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA)",10.1109/acdsa67686.2026.11467874,Evaluating the Utility of Synthetic Fundus Images for Medical Imaging AI Models: A Mixed Data Experiment Based on Lesion Classification Performance,openalex+forward
+R0539,T3,2026,International Conference on Innovative Mechanisms for Industry Applications,10.1109/icimia69818.2026.11745035,Homomorphic Encryption-Assisted Learning with Decentralized Recognition (HEAL2DR) for Enhanced Classification of Diabetic Retinopathy,openalex
+R0555,T3,2026,,10.32657/10356/216794,Advancing computer-aided diagnosis with neural networks: applications in diabetic retinopathy and brain tumors,openalex
+R0567,T3,2023,International Journal of Image and Graphics,10.1142/s0219467824500293,MODCN: Fine-Tuned Deep Convolutional Neural Network with GAN Deployed to Forecast Diabetic Eye Damage in Fundus Retinal Images,openalex
+R0573,T3,2019,Lecture notes in computer science,10.1007/978-3-030-32778-1_4,Unsupervised Retina Image Synthesis via Disentangled Representation Learning,openalex
+R0574,T3,2025,International Conference on Sustainable Technologies for Industry 5.0 (STI),10.1109/sti69347.2025.11367503,An Efficient Deep Learning Framework for Diabetic Retinopathy Classification using Generative Data Augmentation and Knowledge Distillation,openalex
+R0579,T3,2025,AIP Advances,10.1063/5.0279598,Enhanced detection of diabetic retinopathy using machine learning based feature selection and ensemble classifiers,openalex
+R0596,T3,2025,Franklin Open,10.1016/j.fraope.2025.100342,An efficient classifier with balancing the number of data sets and image sizes for detecting diabetic retinopathy disease severity,openalex
+R0601,T3,2026,CRC Press eBooks,10.1201/9781042001767-37,Handling Class Imbalance in Diabetic Retinopathy Detection Using Advanced Data Augmentation and Synthetic Data Generation,openalex
+R0606,T3,2022,IEEE Access,10.1109/access.2022.3196377,End-To-End Retina Image Synthesis Based on CGAN Using Class Feature Loss and Improved Retinal Detail Loss,openalex+forward
+R0607,T3,2026,Complexity,10.1155/cplx/8723813,Advancing Diabetic Retinopathy Screening With DR‐NetFusion: A Hybrid Deep Learning Model for Enhanced Detection and Interpretability,openalex
+R0613,T3,2023,Biomedical Signal Processing and Control,10.1016/j.bspc.2023.105289,FundusGAN: Fundus image synthesis based on semi-supervised learning,openalex+forward
+R0628,T3,2025,Image and Vision Computing,10.1016/j.imavis.2025.105805,Diffusion model-based imbalanced diabetic retinal image classification,openalex
+R0639,T1-candidate,2026,Information systems engineering and management,10.1007/978-3-032-23547-3_28,C2-HDM: Clinical-Constrained Hierarchical Diffusion for Retinal Image Synthesis,openalex
+R0652,T3,2025,Engineering Technology & Applied Science Research,10.48084/etasr.9874,The Conception of Fundus Multi-Disease Dataset (FMDD) using Multi-Spectral Generative Adversarial Networks,openalex
+R0655,T3,2024,SN Computer Science,10.1007/s42979-024-03161-0,Multi-Label Classification of Fundus Images with Optimized Vision Transformer Based Wasserstein Deep Convolutional Generative Adversarial Network,openalex
+R0661,T3,2026,Optics & Laser Technology,10.1016/j.optlastec.2026.116075,A unified GAN-augmented attention-transformer framework for robust multi-class retinal disease classification,openalex
+R0670,T3,2019,Lecture notes in computer science,10.1007/978-3-030-32239-7_24,Biomarker Localization by Combining CNN Classifier and Generative Adversarial Network,openalex
+R0674,T3,2025,SPIE Medical Imaging: Computer-Aided Diagnosis,10.1117/12.3047029,A diffusion model-based self-explainable generative classifier for retinal image analysis,openalex
+R0676,T2,2026,International Conference on Intelligent Technologies (CONIT),10.1109/conit69683.2026.11620794,GAN Driven Data Augmentation using Pix2PixHD for the Segmentation of Neovascularization,openalex
+R0683,T2,2025,Cureus Journal of Computer Science.,10.7759/s44389-025-03317-w,Artificial Intelligence-Powered Retinal Fundus Image Evaluation and Synthesis for Ocular Disease Diagnosis and Prevention,openalex
+R0707,T3,2025,Lecture notes in networks and systems,10.1007/978-981-96-7508-1_17,Evaluating the Efficacy of Generative Adversarial Networks in Data Augmentation for Machine Learning Models,openalex
+R0716,T3,2025,Journal of Computing & Biomedical Informatics,10.56979/1001/2025/1182,Hybrid GAN-Augmented Multi-Modal Medical Imaging Framework with Squeeze-and-Excitation CNN for Robust Classification,openalex
+R0719,T3,2026,Lecture notes in computer science,10.1007/978-981-95-5634-2_30,OTMamba: Ophthalmology Image Translation Using Guidance-Controllable Mamba Diffusion Model,openalex
+R0723,T3,2025,Innovations in Intelligent Systems and Applications Conference (ASYU),10.1109/asyu67174.2025.11208399,Medical Image Generation and Quality Assessment with Generative Artificial Intelligence,openalex
+R0726,T3,2024,International Conference on Emerging Research in Computational Science (ICERCS),10.1109/icercs63125.2024.10895550,Generation of Synthetic data using GANs with CLAHE processed images and comparative study of model performance on real and synthetic Dataset,openalex
+R0731,T3,2017,PolyPublie (École Polytechnique de Montréal),,Techniques in Ordinal Classification and Image-to-Image Translation,openalex
+R0736,T3,2022,IEEE International Workshop on Multimedia Signal Processing (MMSP),10.1109/mmsp55362.2022.9949547,Eye Disease Diagnosis and Fundus Synthesis: A Large-Scale Dataset and Benchmark,openalex
+R0744,T3,2025,Eye,10.1038/s41433-025-04076-7,Enhancing AI-generated fundus images through specialized training modules,openalex
+R0747,T3,2026,,10.11575/prism/51525,A Generative Classifier for Trustworthy Ocular Condition Detection from Fundus Photographs,openalex
+R0753,T3,2024,SOFT MEASUREMENTS AND COMPUTING,10.36871/2618-9976.2024.12.008,SOFTWARE MODULE FOR FUNDUS IMAGE ANALYSIS: A MULTIMODAL HYBRID APPROACH WITH AN EXPLAINABLE INTERFACE,openalex
+R0766,T3,2021,Lecture notes in computer science,10.1007/978-3-030-90874-4_17,Defending Medical Image Diagnostics Against Privacy Attacks Using Generative Methods: Application to Retinal Diagnostics,openalex
+R0770,T3,2026,CRC Press eBooks,10.1201/9781003630715-13,Dynamic Client Selection and Privacy Preserving Federated Learning Framework for Retinal Disease Detection,openalex
+R0790,T3,2026,Pattern Recognition,10.1016/j.patcog.2026.115231,MultiModal-RetinaGen: Diffusion-based audio–visual generative framework for cross-modal retinal disease pattern recognition in IoMT,openalex
+R0826,T3,2026,CUNY Academic Works (City University of New York),,Bridging Data Gaps in Retinal Imaging: From Structural Domain Adaptation to Topology-Aware Synthesis,openalex
+R0833,T3,2025,IGI Global eBooks,10.4018/979-8-3693-7152-7.ch001,Next-Gen Ophthalmology,openalex
+R0840,T3,2018,Aaltodoc (Aalto University),,Semi-supervised oppiminen retinakuva analyysissä,openalex
+R0842,T3,2019,"IEEE International Conference on Power, Intelligent Computing and Systems (ICPICS)",10.1109/icpics47731.2019.8942411,Deep Learning Based Data Augmentation and Classification for Limited Medical Data Learning,openalex
+R0843,T2,2018,CAAI Transactions on Intelligence Technology,10.1049/trit.2018.1010,Solution to overcome the sparsity issue of annotated data in medical domain,openalex
+R0851,T3,2025,International Journal of Basic and Applied Sciences,10.14419/78n87617,MixGANMed: A Novel Hybrid Generative Framework for Multi-Modal Medical Imaging Synthesis,openalex
+R0857,T3,2025,INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT,10.55041/ijsrem48139,Deep Diabetic: An Identification System of Diabetic Eye Diseases Using Deep Neural Network,openalex
+R0859,T3,2022,Journal of System and Management Sciences,10.33168/jsms.2022.0102,A Deepfake-Based Deep Learning Algorithm for Medical Data Manipulation Detection,openalex
+R0860,T2,2019,,10.5121/csit.2019.90923,Data Augmentation Based on Pixel-level Image Blend and Domain Adaptation,openalex
+R0861,T3,2021,,10.32782/cmis/2864-3,DCGAN for Enhancing Eye Diseases Classification,openalex
+R0862,T3,2022,Webology,10.14704/web/v19i1/web19289,A Study on the Development of Deepfake-Based Deep Learning Algorithm for the Detection of Medical Data Manipulation,openalex
+R0882,T3,2023,International Journal of Electrical and Electronics Engineering,10.14445/23488379/ijeee-v10i4p103,An Optimization Method for Tuning Hyper-Parameters of SGAN with Ensemble Classification Regression Model,openalex
+R0889,T2,2022,Lecture notes in computer science,10.1007/978-3-031-16525-2_1,AugPaste: One-Shot Anomaly Detection for Medical Images,openalex
+R0910,T3,2023,IEEE International Conference on Big Data Computing Service and Applications (BigDataService),10.1109/bigdataservice58306.2023.00027,Thick Data Analytics for Identifying Eye Conditions using Siamese Lookalike Neural Networ,openalex
+R0923,T3,2022,IEEE International Conference on Bioinformatics and Biomedicine (BIBM),10.1109/bibm55620.2022.9995395,Domain Adaptation for Medical Image Classification without Source Data,openalex
+R0977,T2,2024,,10.32657/10356/182972,Towards data-efficient deep learning for medical image analysis,openalex
+R1007,T2,2026,npj Digital Medicine,10.1038/s41746-026-02560-2,Boosting foundation models for rare eye disease diagnosis via a multimodal text-to-image generative framework,openalex
+R1208,T3,2025,International ophthalmology,10.1007/s10792-025-03528-z,Non-proliferative diabetic retinopathy detection using Rosmarus Quagga optimized explainable generative meta learning based deep convolutional neural network model.,pubmed
+R1251,T3,2025,British Journal of Ophthalmology,10.1136/bjo-2024-326741,Generation of multidisease fundus photographs with code-free platform,forward
+R1252,T3,2025,bioRxiv (Cold Spring Harbor Laboratory),10.1101/2025.04.22.649958,FMed-Diffusion Federated Learning on Medical Image Diffusion,forward
+R1258,T3,2026,Biomedical Signal Processing and Control,10.1016/j.bspc.2026.111662,Retinal Recombination: A robust augmentation and synthesis of retinal images with annotation fusion,forward
+R1323,T3,2023,IEEE Transactions on Medical Imaging,10.1109/tmi.2023.3263216,Fundus Image-Label Pairs Synthesis and Retinopathy Screening via GANs With Class-Imbalanced Semi-Supervised Learning,forward
+R1381,T3,2023,Conference on Human Centred Artificial Intelligence - Education and Practice (HCAIep),10.1145/3633083.3633175,Representative Data Generation of Diabetic Retinopathy Synthetic Retinal Images,forward

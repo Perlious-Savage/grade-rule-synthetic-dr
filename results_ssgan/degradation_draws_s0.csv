@@ -1,0 +1,16 @@
+severity,enhancer,d0,d1,d2,mean,sd
+mild,none,28.96,27.33,28.74,28.34,0.89
+mild,clahe,11.18,9.87,9.59,10.21,0.85
+mild,ssgan-asp full,27.32,25.31,26.91,26.51,1.06
+mild,ssgan-asp no_str,27.24,25.49,26.65,26.46,0.89
+mild,ssgan-asp no_clr,26.99,25.42,26.62,26.34,0.82
+moderate,none,34.44,42.64,39.24,38.77,4.12
+moderate,clahe,13.36,15.83,14.25,14.48,1.25
+moderate,ssgan-asp full,32.15,39.91,36.8,36.29,3.91
+moderate,ssgan-asp no_str,32.32,39.67,36.83,36.28,3.7
+moderate,ssgan-asp no_clr,31.76,39.52,36.44,35.91,3.91
+severe,none,58.16,62.31,60.94,60.47,2.11
+severe,clahe,23.09,27.24,25.68,25.34,2.1
+severe,ssgan-asp full,54.94,59.64,57.52,57.37,2.35
+severe,ssgan-asp no_str,55.33,59.47,57.78,57.53,2.08
+severe,ssgan-asp no_clr,54.59,59.57,57.66,57.27,2.51

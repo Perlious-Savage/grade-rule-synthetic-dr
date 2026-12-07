@@ -1,0 +1,86 @@
+import matplotlib; matplotlib.use('Agg')
+import os, sys, json, glob, time
+if not os.path.isdir('/content/drive/MyDrive'):          # already mounted when run via `colab drivemount`
+    from google.colab import drive
+    drive.mount('/content/drive')
+
+ROOT = '/content/drive/MyDrive/fundus_dr'
+WORK = '/content/work'
+REPO = f'{WORK}/ssstylegan-asp'
+VARIANT = os.environ.get('SSGAN_VARIANT', 'full')     # full | no_str | no_clr
+SEED = int(os.environ.get('SSGAN_SEED', '0'))
+OUT = f'{ROOT}/models/ssgan_asp/{VARIANT}_seed{SEED}'
+os.makedirs(OUT, exist_ok=True)
+os.makedirs(WORK, exist_ok=True)
+!pip -q install pyiqa
+!test -d {REPO} || (git clone -q https://github.com/cxxxin/ssstylegan-asp.git {REPO} && git -C {REPO} checkout -q c26db31)
+sys.path[:0] = [f'{ROOT}/code']
+
+import numpy as np, pandas as pd, cv2, torch
+from concurrent.futures import ThreadPoolExecutor
+import ssgan_asp as sa
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
+torch.backends.cudnn.benchmark = True
+print('variant', VARIANT, 'seed', SEED, '| GPU', torch.cuda.get_device_name(0), '| authors commit',
+      os.popen(f'git -C {REPO} rev-parse --short HEAD').read().strip())
+
+def stems(split):
+    return pd.read_csv(f'{ROOT}/data/splits/{split}.csv')['image'].map(lambda n: os.path.splitext(n)[0]).tolist()
+
+def rgb(path, size=512):
+    img = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB)
+    return img if img.shape[0] == size else cv2.resize(img, (size, size), interpolation=cv2.INTER_AREA)
+
+def fov(s, size=512):
+    return (cv2.resize(cv2.imread(f'{ROOT}/data/fov_1024/{s}.png', cv2.IMREAD_GRAYSCALE), (size, size),
+                       interpolation=cv2.INTER_NEAREST) > 0).astype(np.uint8)
+
+def load(fn, items):
+    with ThreadPoolExecutor(32) as ex:
+        return list(ex.map(fn, items))
+
+t0 = time.time()
+paired = load(lambda p: (rgb(p[1]), rgb(f'{ROOT}/data/clean_512/{p[0]}.png'), fov(p[0])),
+              [(s, f) for s in stems('enh_paired_300')
+               for f in sorted(glob.glob(f'{ROOT}/data/degraded_512/enh_paired_300/{s}__*.png'))])
+unp_hq = load(lambda s: (rgb(f'{ROOT}/data/eyeq_1024/{s}.jpg'), fov(s)), stems('enh_unpaired_hq_2000'))
+unp_lq = load(lambda s: (rgb(f'{ROOT}/data/eyeq_1024/{s}.jpg'), fov(s)), stems('enh_unpaired_lq'))
+unp_hq = [(im * m[..., None], m) for im, m in unp_hq]
+unp_lq = [(im * m[..., None], m) for im, m in unp_lq]
+print(f'paired {len(paired)}, unpaired HQ {len(unp_hq)}, unpaired LQ {len(unp_lq)} '
+      f'loaded in {(time.time() - t0) / 60:.1f} min')
+assert len(paired) == 2100 and len(unp_hq) == 2000 and len(unp_lq) == 1876
+
+torch.manual_seed(SEED)  # weight init depends on the seed (seed-0 run predates this line)
+model = sa.SSGANASP(REPO, device='cuda', use_str=VARIANT != 'no_str', use_clr=VARIANT != 'no_clr')
+json.dump({**model.cfg, 'variant': VARIANT, 'seed': SEED}, open(f'{OUT}/config.json', 'w'), indent=1, default=str)
+view = stems('test_replication')[:4]
+view_imgs = [rgb(f'{ROOT}/data/real_512/{s}.png') for s in view]
+view_masks = [fov(s) for s in view]
+os.makedirs(f'{OUT}/samples', exist_ok=True)
+
+def on_epoch(m):
+    if m.epoch % 10 == 0 or m.epoch == 1:
+        enh = m.enhance(view_imgs, view_masks)
+        grid = np.concatenate([np.concatenate([a, b], 1) for a, b in zip(view_imgs, enh)], 0)
+        cv2.imwrite(f'{OUT}/samples/epoch_{m.epoch:03d}.jpg', cv2.cvtColor(grid, cv2.COLOR_RGB2BGR))
+
+sa.train(model, paired, unp_lq, unp_hq, OUT, f'{OUT}/log.jsonl', seed=SEED, on_epoch=on_epoch)
+torch.save(model.G.state_dict(), f'{OUT}/G_final.pt')
+print('training finished; G saved to', f'{OUT}/G_final.pt')
+
+import pyiqa
+piqe = pyiqa.create_metric('piqe', device='cuda')
+test = stems('test_replication')
+imgs = load(lambda s: rgb(f'{ROOT}/data/real_512/{s}.png'), test)
+masks = [fov(s) for s in test]
+enh = model.enhance(imgs, masks)
+def mean_piqe(batch):
+    t = torch.as_tensor(np.stack(batch)).permute(0, 3, 1, 2).float().div(255).cuda()
+    return float(torch.cat([piqe(t[i:i + 16]).flatten() for i in range(0, len(t), 16)]).mean())
+res = {'variant': VARIANT, 'seed': SEED, 'piqe_raw': mean_piqe(imgs), 'piqe_enhanced': mean_piqe(enh)}
+print(res)
+json.dump(res, open(f'{OUT}/quick_piqe.json', 'w'), indent=1)
+
+open(f'/content/_status/train_{VARIANT}_s{SEED}.done','w').write(json.dumps(res))
